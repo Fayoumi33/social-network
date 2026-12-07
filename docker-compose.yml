@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: socialnetwork-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - backend-data:/app/data
+      - backend-uploads:/app/uploads
+    environment:
+      - PORT=8080
+      - DB_PATH=data/socialnetwork.db
+      - MIGRATIONS_PATH=pkg/db/migrations/sqlite
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: socialnetwork-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-data:
+  backend-uploads:

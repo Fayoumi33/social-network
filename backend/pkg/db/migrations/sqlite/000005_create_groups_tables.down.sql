@@ -1,0 +1,9 @@
+DROP INDEX IF EXISTS idx_group_requests_group_id;
+DROP INDEX IF EXISTS idx_group_invitations_invitee_id;
+DROP INDEX IF EXISTS idx_group_members_user_id;
+DROP INDEX IF EXISTS idx_group_members_group_id;
+DROP INDEX IF EXISTS idx_groups_creator_id;
+DROP TABLE IF EXISTS group_requests;
+DROP TABLE IF EXISTS group_invitations;
+DROP TABLE IF EXISTS group_members;
+DROP TABLE IF EXISTS groups;

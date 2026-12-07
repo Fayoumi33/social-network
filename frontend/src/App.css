@@ -1,0 +1,541 @@
+/* ─── Navbar ─── */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, border-color 0.3s;
+}
+.navbar .brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+.navbar nav {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.navbar nav a {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.navbar nav a:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ─── Auth Pages ─── */
+.auth-page {
+  max-width: 440px;
+  margin: 3rem auto;
+}
+.auth-page h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* ─── Feed ─── */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ─── Posts ─── */
+.post-card .author {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.post-card .author a {
+  color: var(--text);
+}
+.post-card .author a:hover {
+  color: var(--primary);
+}
+.post-card img, .comment img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  margin-top: 0.5rem;
+}
+.post-card p {
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ─── Comments ─── */
+.comments {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+/* Comments scroll inside the card instead of stretching the page. */
+.comments-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+.comment {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--input-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.comment p {
+  word-break: break-word;
+}
+
+/* ─── Groups ─── */
+.group-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ─── Profile ─── */
+.profile-header {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.profile-header img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ─── Chat ─── */
+.chat-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 100%;
+  gap: 0;
+  height: 72vh;
+  overflow: hidden;
+  padding: 0;
+}
+.chat-sidebar {
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: 0.75rem;
+}
+.chat-sidebar h4 {
+  padding: 0.5rem 0.5rem 0.75rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.chat-contact {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 2px;
+}
+.chat-contact:hover {
+  background: var(--card-hover);
+}
+.chat-contact.active {
+  background: var(--primary-light);
+}
+.chat-contact strong {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.chat-contact p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.75rem;
+}
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.message-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.message-row.own {
+  justify-content: flex-end;
+}
+.message-row.own .message.own {
+  margin-left: 0;
+}
+.message-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+.message-row:hover .message-actions {
+  opacity: 1;
+}
+.message-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.25rem;
+  border-radius: 6px;
+  line-height: 1;
+  box-shadow: none;
+}
+.message-actions button:hover {
+  background: var(--card-hover);
+}
+
+.message {
+  padding: 0.5rem 0.85rem;
+  border-radius: 18px;
+  max-width: 72%;
+  font-size: 0.925rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.message.own {
+  background: var(--msg-own);
+  color: var(--msg-own-text);
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+.message.other {
+  background: var(--msg-other);
+  color: var(--msg-other-text);
+  border-bottom-left-radius: 4px;
+}
+
+/* ─── Confirm Dialog ─── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.confirm-dialog {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 1.25rem 1.5rem;
+  width: min(90vw, 360px);
+}
+.confirm-dialog h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+.confirm-dialog p {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.confirm-actions button {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* ─── Theme Picker ─── */
+.theme-picker {
+  position: relative;
+}
+.theme-menu {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 0.5rem;
+  z-index: 200;
+  min-width: 160px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text);
+  transition: background 0.15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+}
+.theme-option:hover {
+  background: var(--card-hover);
+  transform: none;
+  box-shadow: none;
+}
+.theme-option.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* ─── Notification Bell ─── */
+.notif-wrapper {
+  position: relative;
+}
+.notif-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0.4rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  color: var(--text-secondary);
+}
+.notif-btn:hover {
+  background: var(--card-hover);
+  transform: none;
+  box-shadow: none;
+}
+.notif-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.notif-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  background: var(--badge-bg, var(--danger));
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+.notif-badge.msg {
+  top: auto;
+  bottom: 2px;
+  background: var(--primary, #1877f2);
+}
+.notif-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 360px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+}
+.notif-header {
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.notif-item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.notif-item:last-child {
+  border-bottom: none;
+}
+.notif-item.unread {
+  background: var(--primary-light);
+}
+.notif-item.message.unread {
+  border-left: 3px solid var(--primary, #1877f2);
+}
+.notif-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+.notif-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ─── Action Buttons (Like, Dislike, Comment, Reply) ─── */
+.action-bar {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.action-btn:hover {
+  background: var(--card-hover);
+  border-color: var(--muted);
+  transform: none;
+  box-shadow: none;
+}
+.action-btn.action-like {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.action-btn.action-dislike {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-light);
+}
+
+/* ─── Icon Buttons (Edit, Delete) ─── */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.icon-btn:hover {
+  background: var(--card-hover);
+  color: var(--text);
+  transform: none;
+  box-shadow: none;
+}
+.icon-btn-danger:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* ─── Comment Replies ─── */
+.comment-reply {
+  margin-left: 1.25rem;
+  border-left: 2px solid var(--primary-light);
+  padding-left: 0.75rem;
+}
+
+/* ─── Follower List ─── */
+.follower-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.follower-item:hover {
+  background: var(--card-hover);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 700px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 72vh;
+  }
+  .chat-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 200px;
+  }
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .navbar nav {
+    gap: 0.1rem;
+  }
+  .navbar nav a {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  .notif-dropdown {
+    width: 300px;
+    right: -60px;
+  }
+}
